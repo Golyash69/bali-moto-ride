@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bali Moto Ride | Rent a Scooter in Bali</title>
+  <meta name="description" content="Choose your Bali ride, pick your dates, see an estimated price in IDR, and send a booking request by Telegram.">
+  <meta name="theme-color" content="#123b32">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bali Moto Ride | Rent a Scooter in Bali">
+  <meta property="og:description" content="Pick a scooter, choose your dates and send a booking request. Prototype with demo fleet, prices and photos.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Bali Moto Ride | Rent a Scooter in Bali">
+  <meta name="twitter:description" content="Pick a scooter, choose your dates and send a booking request. Prototype with demo fleet, prices and photos.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="notice" role="note">
+    <strong>Prototype preview</strong> · Demo photos, models, prices, availability and contacts must be confirmed by the owner.
+  </div>
+
+  <header class="site-header" id="site-header">
+    <a class="logo" href="#top" aria-label="Bali Moto Ride — home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32" role="img" aria-hidden="true">
+          <circle cx="16" cy="16" r="16" fill="#ff765d"/>
+          <path d="M7.5 18.5c4.2-8.6 10.2-10.2 14-5.2 2.6 3.4.9 7.6-4.4 7.6H9.2" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>Bali Moto Ride</span>
+    </a>
+
+    <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+      <span class="menu-icon" aria-hidden="true">☰</span>
+    </button>
+
+    <nav id="primary-nav" aria-label="Primary navigation">
+      <a href="#fleet">Fleet</a>
+      <a href="#how">How it works</a>
+      <a href="#included">What’s included</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav-cta" href="#booking">Check availability</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Bali, on your terms</p>
+        <h1 id="hero-title">Ride Bali at your <em>own pace.</em></h1>
+        <p class="lead">Choose a reliable scooter or motorbike for your island adventure. Select your dates, get an estimated total, and send a booking request in minutes.</p>
+        <div class="actions">
+          <a class="button primary" href="#fleet">Browse the fleet <span aria-hidden="true">↗</span></a>
+          <a class="button ghost" href="#booking">Request a booking</a>
+        </div>
+        <ul class="benefits" aria-label="Booking benefits">
+          <li>Easy booking request</li>
+          <li>Flexible rental dates</li>
+          <li>Delivery options*</li>
+        </ul>
+        <p class="hero-note">*Demo information — owner confirmation required.</p>
+      </div>
+
+      <div class="hero-art">
+        <img src="assets/hero-rider.jpg" width="1600" height="1067" alt="Demo photo of a rider on a red scooter in tropical Bali" fetchpriority="high">
+        <span class="stamp" aria-hidden="true">DEMO<br>PHOTO</span>
+        <div class="hero-card" aria-hidden="true">
+          <span class="hero-card-dot"></span>
+          <div>
+            <strong>Request in under a minute</strong>
+            <small>No online payment on this demo site</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLEET -->
+    <section id="fleet" class="section fleet" aria-labelledby="fleet-title">
+      <div class="section-head">
+        <p class="eyebrow">The demo fleet</p>
+        <h2 id="fleet-title">Pick your Bali ride</h2>
+        <p class="section-intro">Demo models, photos and prices are placeholders. Final availability, specifications and rates must be confirmed by the owner.</p>
+      </div>
+      <div class="fleet-grid" id="fleetGrid"></div>
+    </section>
+
+    <!-- BOOKING -->
+    <section id="booking" class="booking" aria-labelledby="booking-title">
+      <div class="booking-inner">
+        <div class="booking-intro">
+          <p class="eyebrow">Make it yours</p>
+          <h2 id="booking-title">Plan your ride</h2>
+          <p>Choose a model and dates to see an estimated rental price. Your request is not a confirmed booking until the owner replies.</p>
+
+          <ol class="steps" aria-label="Booking steps">
+            <li><span>01</span> Choose</li>
+            <li><span>02</span> Date</li>
+            <li><span>03</span> Send</li>
+          </ol>
+
+          <ul class="booking-points">
+            <li>No online payment is taken on this demo site.</li>
+            <li>Your request is prepared with all details filled in.</li>
+            <li>Final availability, price and rental terms are confirmed by the owner.</li>
+          </ul>
+        </div>
+
+        <div class="form-card" id="formCard">
+          <form id="bookingForm" novalidate>
+            <label for="bike">
+              Choose your bike
+              <select id="bike" aria-invalid="false" aria-describedby="bikeError" required>
+                <option value="">Select a ride</option>
+              </select>
+            </label>
+            <small class="error" id="bikeError" aria-live="polite"></small>
+
+            <div class="two">
+              <div>
+                <label for="pickup">
+                  Pick-up date
+                  <input id="pickup" type="date" aria-invalid="false" aria-describedby="pickupError" required>
+                </label>
+                <small class="error" id="pickupError" aria-live="polite"></small>
+              </div>
+              <div>
+                <label for="returnDate">
+                  Return date
+                  <input id="returnDate" type="date" aria-invalid="false" aria-describedby="returnDateError" required>
+                </label>
+                <small class="error" id="returnDateError" aria-live="polite"></small>
+              </div>
+            </div>
+
+            <label for="name">
+              Your name
+              <input id="name" type="text" autocomplete="name" aria-invalid="false" aria-describedby="nameError" required placeholder="How should we call you?">
+            </label>
+            <small class="error" id="nameError" aria-live="polite"></small>
+
+            <label for="contact">
+              Telegram username or contact
+              <input id="contact" type="text" autocomplete="off" aria-invalid="false" aria-describedby="contactError" required placeholder="@yourname or phone">
+            </label>
+            <small class="error" id="contactError" aria-live="polite"></small>
+
+            <label for="note">
+              Optional note
+              <textarea id="note" rows="3" placeholder="Delivery, luggage, questions..."></textarea>
+            </label>
+
+            <div class="summary" aria-live="polite">
+              <div><span>Rental days</span><strong id="days">—</strong></div>
+              <div><span>Daily rate</span><strong id="rate">—</strong></div>
+              <div class="total"><span>Estimated total</span><strong id="total">IDR —</strong></div>
+              <small>Demo estimate — final price to be confirmed</small>
+            </div>
+
+            <button class="button primary full" type="submit">Send booking request <span aria-hidden="true">↗</span></button>
+            <p class="fine">No online payment is taken on this demo site. Please do not send passport numbers, payment details or other sensitive information.</p>
+          </form>
+
+          <div class="success" id="success" tabindex="-1" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="section" aria-labelledby="how-title">
+      <div class="section-head center">
+        <p class="eyebrow">No fuss</p>
+        <h2 id="how-title">Book in three simple steps</h2>
+      </div>
+      <div class="cards three step-cards">
+        <article class="step-card">
+          <b aria-hidden="true">01</b>
+          <h3>Choose your ride</h3>
+          <p>Compare the demo fleet and select the model that suits your trip.</p>
+        </article>
+        <article class="step-card">
+          <b aria-hidden="true">02</b>
+          <h3>Select your dates</h3>
+          <p>Tell us when you would like to pick up and return the bike.</p>
+        </article>
+        <article class="step-card">
+          <b aria-hidden="true">03</b>
+          <h3>Send your request</h3>
+          <p>Review the estimate and continue to Telegram for availability.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- INCLUDED + REQUIREMENTS -->
+    <section id="included" class="section split-section" aria-label="What’s included and requirements">
+      <div class="info-panel included-panel" aria-labelledby="included-title">
+        <p class="eyebrow">Ready for the road</p>
+        <h2 id="included-title">What’s included</h2>
+        <p class="panel-lead">Typical inclusions for a demo rental:</p>
+        <ul class="check-list">
+          <li>Clean, fuel-ready motorbike or scooter</li>
+          <li>Two helmets, subject to availability</li>
+          <li>Basic bike orientation before departure</li>
+          <li>Standard lock and key</li>
+          <li>Support via Telegram during your rental*</li>
+        </ul>
+        <p class="fine">*Demo inclusions only. The owner must confirm what is included with each rental.</p>
+      </div>
+
+      <div class="info-panel requirements-panel" aria-labelledby="requirements-title">
+        <p class="eyebrow">Requirements &amp; insurance</p>
+        <h2 id="requirements-title">Before you ride</h2>
+        <p class="panel-lead">Typical rental requirements to confirm with the owner:</p>
+        <ul class="check-list">
+          <li>A valid motorcycle licence accepted in Indonesia, plus an International Driving Permit where required</li>
+          <li>Minimum rider age set by the owner</li>
+          <li>Passport or other approved identity document</li>
+          <li>Refundable security deposit — amount and method to be confirmed</li>
+          <li>Signed rental agreement before collection or delivery</li>
+        </ul>
+        <p class="fine">Insurance, exclusions, roadside assistance and damage responsibility must be confirmed by the owner. This is not legal, insurance or safety advice.</p>
+      </div>
+    </section>
+
+    <!-- DELIVERY AREAS -->
+    <section class="areas" aria-labelledby="areas-title">
+      <div class="areas-inner">
+        <p class="eyebrow">Delivery areas</p>
+        <h2 id="areas-title">Meet your bike where you are</h2>
+        <p>Demo delivery areas may include the places below. Actual zones, fees, time slots and meeting points must be confirmed by the owner.</p>
+        <ul class="area-chips" aria-label="Example delivery areas">
+          <li>Canggu</li>
+          <li>Seminyak</li>
+          <li>Kuta</li>
+          <li>Legian</li>
+          <li>Sanur</li>
+          <li>Ubud</li>
+          <li>Nusa Dua</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="section why" aria-labelledby="why-title">
+      <div class="section-head">
+        <p class="eyebrow">Why Bali Moto Ride?</p>
+        <h2 id="why-title">A simpler way to explore</h2>
+      </div>
+      <div class="why-grid">
+        <article class="why-card">
+          <span class="why-icon" aria-hidden="true">✦</span>
+          <h3>A ride for every plan</h3>
+          <p>From easy city scooters to comfortable touring models.</p>
+        </article>
+        <article class="why-card">
+          <span class="why-icon" aria-hidden="true">◎</span>
+          <h3>Clear estimates</h3>
+          <p>See a demo daily rate and estimated total before you send a request.</p>
+        </article>
+        <article class="why-card">
+          <span class="why-icon" aria-hidden="true">↗</span>
+          <h3>Human confirmation</h3>
+          <p>Availability and final details are checked directly with the owner.</p>
+        </article>
+        <article class="why-card">
+          <span class="why-icon" aria-hidden="true">☀</span>
+          <h3>Made for travellers</h3>
+          <p>Short, friendly booking steps designed for your Bali itinerary.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews" aria-labelledby="reviews-title">
+      <div class="section-head">
+        <p class="eyebrow">Sample reviews — not real customers</p>
+        <h2 id="reviews-title">What travellers might say</h2>
+        <p class="section-intro">These sample quotes show how reviews will look once real customer feedback is available.</p>
+      </div>
+      <div class="reviews-grid">
+        <article class="review-card">
+          <span class="sample-pill">Sample review</span>
+          <blockquote>“The booking flow was simple and the scooter was a great way to explore Bali.”</blockquote>
+          <cite>— Sample traveller</cite>
+        </article>
+        <article class="review-card">
+          <span class="sample-pill">Sample review</span>
+          <blockquote>“I liked seeing the estimated price before sending my request.”</blockquote>
+          <cite>— Sample traveller</cite>
+        </article>
+        <article class="review-card">
+          <span class="sample-pill">Sample review</span>
+          <blockquote>“Friendly communication and an easy start to our island trip.”</blockquote>
+          <cite>— Sample traveller</cite>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="eyebrow">Questions, answered</p>
+        <h2 id="faq-title">Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Can I book and pay online?</summary>
+          <p>This prototype does not take online payments. Choose a bike and dates, then send a request through Telegram. The owner will confirm the final details and payment method.</p>
+        </details>
+        <details>
+          <summary>Is my booking confirmed after I submit the form?</summary>
+          <p>No. The form creates a booking request only. Your rental is confirmed after the owner checks availability and agrees the final price and conditions with you.</p>
+        </details>
+        <details>
+          <summary>Can I rent a bike without a motorcycle licence?</summary>
+          <p>Do not ride without the licence required by local law and the rental agreement. The owner must confirm the accepted documents before booking.</p>
+        </details>
+        <details>
+          <summary>Do I need an International Driving Permit?</summary>
+          <p>Requirements can depend on your licence and local rules. Check the current requirements and confirm them with the owner before you ride.</p>
+        </details>
+        <details>
+          <summary>Is a security deposit required?</summary>
+          <p>A deposit may be required. The amount, payment method, refund timing and conditions are demo placeholders until confirmed by the owner.</p>
+        </details>
+        <details>
+          <summary>Can you deliver the bike to my hotel or villa?</summary>
+          <p>Delivery may be available in selected areas. Send your location in Telegram so the owner can confirm the zone, fee and meeting time.</p>
+        </details>
+        <details>
+          <summary>What happens if I need to change my dates?</summary>
+          <p>Message the owner as soon as possible. Changes depend on availability and the confirmed rental terms.</p>
+        </details>
+        <details>
+          <summary>What should I do if the bike has a problem?</summary>
+          <p>Stop in a safe place and contact the owner through the agreed support channel. Follow the owner’s roadside assistance and incident instructions.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo logo-light">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+              <circle cx="16" cy="16" r="16" fill="#ff765d"/>
+              <path d="M7.5 18.5c4.2-8.6 10.2-10.2 14-5.2 2.6 3.4.9 7.6-4.4 7.6H9.2" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>Bali Moto Ride</span>
+        </div>
+        <p>Explore Bali with a ride that fits your trip.</p>
+      </div>
+      <div class="footer-contacts">
+        <h3>Contact placeholders</h3>
+        <p>Telegram: <span>@YOUR_TELEGRAM_USERNAME</span></p>
+        <p>Phone: <span>+00 000 000</span></p>
+        <p>Email: <span>hello@example.com</span></p>
+        <p>Instagram: <span>@YOUR_INSTAGRAM</span></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <small>Bali Moto Ride is a prototype landing page. All prices, bike details, availability, contacts, delivery information, reviews, insurance statements and rental conditions shown here are demo placeholders and must be reviewed and confirmed by the owner before publication or booking.</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
